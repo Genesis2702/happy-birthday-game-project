@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://brtl5cyexcrql"]
+
+[ext_resource type="Texture2D" uid="uid://g62ilh5ok2pk" path="res://assets/present.png" id="1_5a7vi"]
+[ext_resource type="Script" uid="uid://d3r02l1cx00tb" path="res://scripts/present.gd" id="1_xlkjp"]
+[ext_resource type="AudioStream" uid="uid://csxxmnto8vp6h" path="res://music/final_pickup.mp3" id="2_rd5ks"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_88t8l"]
+radius = 11.0
+
+[node name="Present" type="Area2D"]
+script = ExtResource("1_xlkjp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_5a7vi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_88t8l")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_rd5ks")
+volume_db = -3.0
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

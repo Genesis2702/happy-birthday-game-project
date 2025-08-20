@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://cu8ha85bbl3o5"]
+
+[ext_resource type="AudioStream" uid="uid://csxxmnto8vp6h" path="res://music/final_pickup.mp3" id="1_j5osp"]
+[ext_resource type="Texture2D" uid="uid://dvujdmc5dntp7" path="res://assets/chasen.png" id="1_ktpqc"]
+[ext_resource type="Script" uid="uid://32goh8i3d0l4" path="res://scripts/chasen.gd" id="1_wrxw3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2s2v3"]
+radius = 5.0
+
+[node name="Chasen" type="Area2D"]
+script = ExtResource("1_wrxw3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ktpqc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_2s2v3")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("1_j5osp")
+volume_db = -3.0
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

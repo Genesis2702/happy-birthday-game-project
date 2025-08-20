@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://1fe3236s7ptb"]
+
+[ext_resource type="Texture2D" uid="uid://dolsh7ri7nrdi" path="res://assets/strawberries.png" id="1_2astp"]
+[ext_resource type="Script" uid="uid://bwjg3g6vypdsp" path="res://scripts/strawberries.gd" id="1_6gnea"]
+[ext_resource type="AudioStream" uid="uid://csxxmnto8vp6h" path="res://music/final_pickup.mp3" id="3_aqg0e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i6wch"]
+radius = 3.0
+
+[node name="Strawberries" type="Area2D"]
+script = ExtResource("1_6gnea")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_2astp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_i6wch")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_aqg0e")
+volume_db = -3.0
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

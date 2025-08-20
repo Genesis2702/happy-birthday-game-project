@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://ctqx8v4vr8xau"]
+
+[ext_resource type="Texture2D" uid="uid://cegb3hm5l5sbl" path="res://assets/matcha_powder.png" id="1_r6fkk"]
+[ext_resource type="Script" uid="uid://ix8gp8j0l8ro" path="res://scripts/matcha_powder.gd" id="1_tyspg"]
+[ext_resource type="AudioStream" uid="uid://csxxmnto8vp6h" path="res://music/final_pickup.mp3" id="2_pnj7j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ajoa4"]
+radius = 8.0
+
+[node name="MatchaPowder" type="Area2D"]
+script = ExtResource("1_tyspg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_r6fkk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_ajoa4")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_pnj7j")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.2
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

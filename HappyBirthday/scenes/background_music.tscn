@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://gn7vkhid41pa"]
+
+[ext_resource type="AudioStream" uid="uid://cu7gibr814vjg" path="res://music/background_music.mp3" id="1_yq84h"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+stream = ExtResource("1_yq84h")
+volume_db = 3.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true

@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://gkuu11j3kc32"]
+
+[ext_resource type="Texture2D" uid="uid://dqrqis3qtmcb0" path="res://assets/door1.png" id="1_htvhm"]
+[ext_resource type="Texture2D" uid="uid://c4wxi5cf7u05b" path="res://assets/door2.png" id="2_c6xq7"]
+[ext_resource type="Texture2D" uid="uid://bxoiwehvs4ogf" path="res://assets/door3.png" id="3_j8bos"]
+[ext_resource type="Texture2D" uid="uid://kmtv8o71kau5" path="res://assets/door4.png" id="4_60e7u"]
+[ext_resource type="Texture2D" uid="uid://bp2q77hk6blye" path="res://assets/door5.png" id="5_xsuuh"]
+[ext_resource type="Texture2D" uid="uid://t5ek4kvdkcru" path="res://assets/door6.png" id="6_1neo1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jgy8e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_htvhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_c6xq7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j8bos")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_60e7u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xsuuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1neo1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bq6s"]
+size = Vector2(11, 46)
+
+[node name="Door" type="Area2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_jgy8e")
+autoplay = "default"
+frame_progress = 0.594171
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(12.5, 1)
+shape = SubResource("RectangleShape2D_2bq6s")

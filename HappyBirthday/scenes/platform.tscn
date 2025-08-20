@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://debj03xijwvtk"]
+
+[ext_resource type="Texture2D" uid="uid://banhao45pslxi" path="res://assets/platform.png" id="1_egtft"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5mxl"]
+size = Vector2(26, 10)
+
+[node name="Platform" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_egtft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_a5mxl")
+one_way_collision = true
